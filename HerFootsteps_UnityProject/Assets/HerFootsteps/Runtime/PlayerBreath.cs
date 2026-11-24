@@ -12,6 +12,14 @@ namespace HerFootsteps
         [SerializeField, Min(0.01f)] private float depletionPerSecond = 20;
         [SerializeField, Min(0.01f)] private float recoveryPerSecond = 25;
         [SerializeField, Min(0.01f)] private float forcedRecoverySeconds = 3;
+        [Header("Optional hiding tension prototype: hold, then release on the cue")]
+        [SerializeField] private bool controlledRelease;
+        [SerializeField, Min(.5f)] private float releaseCueAfter = 2.2f;
+        [SerializeField, Min(.2f)] private float releaseGrace = .9f;
+        [SerializeField] private AudioSource panicAudio;
+        private float heldSeconds;
+        public bool ReleaseCue => controlledRelease && IsHoldingBreath && heldSeconds >= releaseCueAfter;
+        public float ControlProgress => Mathf.Clamp01(heldSeconds / Mathf.Max(.1f,releaseCueAfter+releaseGrace));
         [Header("Provisional gameplay noise (not audio volume)")]
         [SerializeField, Min(0.01f)] private float breathingInterval = 2;
         [SerializeField, Min(0)] private float breathingIntensity = 0.1f;
@@ -55,6 +63,7 @@ namespace HerFootsteps
         {
             IsHoldingBreath = false;
             breathingTime = 0;
+            heldSeconds = 0;
         }
         private void Update() => Tick(input != null && input.HoldBreathHeld, Time.deltaTime);
 
@@ -70,15 +79,23 @@ namespace HerFootsteps
                 !recovering && !releaseRequired && breath > 0;
             if (IsHoldingBreath)
             {
+                heldSeconds += deltaTime;
                 breathingTime = 0;
                 breath = Mathf.Max(0, breath - Mathf.Max(0.01f, depletionPerSecond) * deltaTime);
-                if (breath > 0) return;
+                if (breath > 0 && (!controlledRelease || heldSeconds < releaseCueAfter+releaseGrace)) return;
                 IsHoldingBreath = false;
                 cooldown = Mathf.Max(0.01f, forcedRecoverySeconds);
                 releaseRequired = true;
                 Emit(NoiseKind.ForcedBreath, forcedIntensity, forcedRange);
+                if(panicAudio!=null && panicAudio.clip!=null)panicAudio.Play();
+                GetComponent<PresentationHud>()?.Notify("You gasp. Release Ctrl and recover.",3);
+                heldSeconds = 0;
                 return;
             }
+            // A single, generous release cue rather than a repeating rhythm sequence.
+            if (!requested && controlledRelease && heldSeconds >= releaseCueAfter && heldSeconds <= releaseCueAfter+releaseGrace)
+                breathingTime = -1;
+            heldSeconds = 0;
             breath = Mathf.Min(Capacity, breath + Mathf.Max(0.01f, recoveryPerSecond) * deltaTime);
             if (hiding == null || !hiding.IsHidden) { breathingTime = 0; return; }
             breathingTime += deltaTime;

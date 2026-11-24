@@ -7,6 +7,7 @@ namespace HerFootsteps
     {
         [SerializeField] private PlayerInputReader input;
         [SerializeField] private Light beam;
+        [SerializeField] private HandheldLights handheld;
         [SerializeField, Min(0.01f)] private float batteryCapacity = 100;
         [SerializeField, Min(0)] private float drainPerSecond = 2;
         [SerializeField] private bool startsOn;
@@ -38,7 +39,7 @@ namespace HerFootsteps
 
         private void Update()
         {
-            if (input != null && input.FlashlightPressed) Toggle();
+            if (input != null && input.FlashlightPressed && (handheld == null || handheld.FlashlightSelected)) Toggle();
             Tick(Time.deltaTime);
         }
 
@@ -48,6 +49,8 @@ namespace HerFootsteps
             switchedOn = !switchedOn && battery > 0;
             SyncLight();
         }
+
+        public void SwitchOff() { Initialize(); switchedOn = false; SyncLight(); }
 
         public void Tick(float deltaTime)
         {

@@ -30,8 +30,8 @@ namespace HerFootsteps.Tests
                 int initial=emissions;obstacle.Interact(player.GetComponent<PlayerInteractor>());obstacle.Interact(player.GetComponent<PlayerInteractor>());
                 Assert.That(emissions,Is.EqualTo(initial+1));Assert.That(obstacle.GetComponent<AudioSource>().isPlaying,Is.True);Assert.That(obstacle.GetComponent<AudioSource>().spatialBlend,Is.EqualTo(1));
                 comp.Apply(60-comp.Current,"7C test medium");
-                Assert.That(director.Request(0),Is.True,director.PlacementStatus);
-                var whisper=Object.FindAnyObjectByType<WhisperHallucination>();Assert.That(whisper.IsActive,Is.True);whisper.Tick(6);
+                Assert.That(director.Request(0),Is.False,"Whisper slot disabled until a suitable recording is supplied");
+                var whisper=Object.FindAnyObjectByType<WhisperHallucination>();Assert.That(whisper.enabled,Is.False);
                 Assert.That(director.Request(1),Is.True,director.PlacementStatus);var phantom=Object.FindAnyObjectByType<PhantomFootstepsHallucination>();Assert.That(phantom.IsActive,Is.True);phantom.Tick(9);
                 Assert.That(director.Request(3),Is.False,"Beast must be gated at medium composure");
                 comp.Apply(25-comp.Current,"7C test low");
@@ -43,7 +43,7 @@ namespace HerFootsteps.Tests
                     player.Teleport(point.position+Vector3.up*.2f);camera.transform.rotation=Quaternion.LookRotation(Vector3.forward);
                     Physics.SyncTransforms();if(director.Request(3)){started=true;break;}
                 }
-                Assert.That(started,Is.True,director.PlacementStatus);var beast=Object.FindAnyObjectByType<SanityBeastHallucination>();
+                Assert.That(started,Is.True,director.PlacementStatus);var beast=Object.FindObjectsByType<SanityBeastHallucination>(FindObjectsSortMode.None).Single(b=>b.enabled);
                 if(flash.IsActive)flash.Toggle();float before=Vector3.Distance(beast.transform.position,player.transform.position);beast.Tick(.2f);
                 Assert.That(Vector3.Distance(beast.transform.position,player.transform.position),Is.LessThan(before));
                 flash.RestoreBattery(100);flash.Toggle();
@@ -57,8 +57,8 @@ namespace HerFootsteps.Tests
                 Assert.That(director.Request(3),Is.True,director.PlacementStatus);int psychologicalStart=emissions;beast.Tick(4.1f);
                 Assert.That(beast.Status,Is.EqualTo("FailedReaction"));Assert.That(emissions,Is.EqualTo(psychologicalStart),"Sanity scream must not emit NoiseChannel events");
                 Assert.That(GameObject.Find("Sanity scream - psychological audio only").GetComponent<AudioSource>().isPlaying,Is.True);
-                Assert.That(director.Request(2),Is.True,director.PlacementStatus);Assert.That(Object.FindAnyObjectByType<WildlifeHallucination>().IsActive,Is.True);
-                comp.Apply(100-comp.Current,"7C recovery");Assert.That(Object.FindAnyObjectByType<WildlifeHallucination>().IsActive,Is.False);
+                Assert.That(director.Request(2),Is.False,"Stationary wildlife encounter replaced by moving deer");Assert.That(Object.FindAnyObjectByType<WildlifeHallucination>().enabled,Is.False);
+                comp.Apply(100-comp.Current,"7C recovery");Assert.That(beast.IsActive,Is.False);
                 Assert.That(RenderSettings.fog,Is.True);Assert.That(RenderSettings.fogColor.b,Is.GreaterThan(.05f));
                 Assert.That(Object.FindAnyObjectByType<NoiseExposureIndicator>().rectTransform.anchorMin,Is.EqualTo(new Vector2(.5f,1)));
                 Assert.That(Object.FindAnyObjectByType<ComposureIndicator>().rectTransform.anchorMin,Is.EqualTo(Vector2.one));

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace HerFootsteps
 {
-    public enum NoiseKind { Walking, Sprinting, Environment, Breathing, ForcedBreath, Scream }
+    public enum NoiseKind { Walking, Sprinting, Environment, Breathing, ForcedBreath, Scream, Lantern }
 
     public readonly struct NoiseEvent
     {

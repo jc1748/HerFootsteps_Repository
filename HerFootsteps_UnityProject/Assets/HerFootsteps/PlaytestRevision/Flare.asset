@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: feececd1ca1562145857985e09576627, type: 3}
+  m_Name: Flare
+  m_EditorClassIdentifier: HerFootsteps.Runtime::HerFootsteps.ItemDefinition
+  displayName: Flare
+  description: Flare. R equips and lights; F toggles. Burns for 25 seconds.
+  maximumStack: 3
+  consumable: 1
+  removable: 1
+  useEffect: {fileID: 11400000, guid: aa23bd370e2af3f43877c822edbc2e22, type: 2}
+  icon: {fileID: 0}

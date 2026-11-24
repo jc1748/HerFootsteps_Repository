@@ -13,17 +13,20 @@ namespace HerFootsteps
         [SerializeField, Min(1)] private float threshold = 100;
         [SerializeField, Min(0)] private float walking = .4f, sprinting = 2, environment = 20;
         [SerializeField, Min(0)] private float breathing = 1, forcedBreath = 18, scream = 100;
-        [SerializeField] private float current;
-        [SerializeField] private bool locked;
-        [SerializeField] private string status = "Waiting";
+        [SerializeField, Min(0)] private float lantern = 3;
+        private float current;
+        private string status = "Waiting";
         public float Current => current;
         public float Threshold => Mathf.Max(1, threshold);
-        public bool Locked => locked;
+        // Hunt is the single state authority; a stale cached lock cannot survive a reset.
+        public bool Locked => hunt != null && (hunt.State == HuntState.Warning || hunt.State == HuntState.Active || hunt.State == HuntState.Failed);
+        public bool Suppressed => hunt != null && (hunt.State == HuntState.SafePeriod || hunt.State == HuntState.Cooldown);
+        public string HudState => hunt == null ? "NOISE UNAVAILABLE" : hunt.State == HuntState.SafePeriod ? $"NOISE SUPPRESSED · SAFE {Mathf.CeilToInt(hunt.SafeRemaining)}s" : hunt.State == HuntState.Cooldown ? "NOISE SUPPRESSED · RECOVERY" : Locked ? "NOISE EXPOSURE · HUNT" : "NOISE EXPOSURE";
         public string Status => status;
         public event Action Changed;
         private void OnEnable()
         {
-            current=0; locked=false;
+            current=0;
             if(channel!=null)channel.Emitted+=OnNoise;
             if(hunt!=null){hunt.StateChanged+=OnState;OnState(hunt.State);}
         }
@@ -35,26 +38,26 @@ namespace HerFootsteps
         private void OnState(HuntState state)
         {
             if(state==HuntState.Warning||state==HuntState.Active||state==HuntState.Failed)
-            {locked=true;current=Threshold;status="Locked during "+state;}
+            {current=Threshold;status="Locked during "+state;}
             else if(state==HuntState.SafePeriod||state==HuntState.Cooldown)
-            {locked=false;current=0;status="Suppressed during "+state;}
+            {current=0;status="Suppressed during "+state;}
             else status="Accumulating; no passive decay";
             Changed?.Invoke();
         }
         private void OnNoise(NoiseEvent sound)
         {
-            if(player==null||hunt==null||locked)return;
+            if(player==null||hunt==null||Locked)return;
             if(sound.Instigator!=player.gameObject && (sound.Source==null||!sound.Source.transform.IsChildOf(player)))return;
             // Safe/cooldown events are discarded, not banked for an automatic later hunt.
             if(hunt.State!=HuntState.Exploration)return;
             float amount=sound.Kind switch
             {NoiseKind.Walking=>walking,NoiseKind.Sprinting=>sprinting,NoiseKind.Environment=>environment,
-             NoiseKind.Breathing=>breathing,NoiseKind.ForcedBreath=>forcedBreath,NoiseKind.Scream=>scream,_=>0};
+             NoiseKind.Breathing=>breathing,NoiseKind.ForcedBreath=>forcedBreath,NoiseKind.Scream=>scream,NoiseKind.Lantern=>lantern,_=>0};
             current=Mathf.Clamp(current+Mathf.Max(0,amount),0,Threshold);
             status=sound.Kind+" +"+amount.ToString("0.0");Changed?.Invoke();
             if(current<Threshold)return;
             if(!hunt.TryRequestHunt(sound.Position,"Noise exposure: "+sound.Kind))
-            {current=0;locked=false;status="Request discarded: "+hunt.LastGateResult;Changed?.Invoke();}
+            {current=0;status="Request discarded: "+hunt.LastGateResult;Changed?.Invoke();}
         }
     }
 }

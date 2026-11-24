@@ -10,7 +10,8 @@ namespace HerFootsteps
         [SerializeField] private Light beam;
         [SerializeField] private AudioSource scream;
         [SerializeField, Min(.1f)] private float movementSpeed = 4.5f;
-        [SerializeField, Min(.1f)] private float reactionWindow = 4;
+        [SerializeField, Range(1,3)] private float reactionWindow = 2.5f;
+        [SerializeField, Min(0)] private float failureComposurePenalty = 12;
         [SerializeField, Min(0)] private float requiredIllumination = .25f;
         [SerializeField, Min(.1f)] private float reachDistance = 1.5f;
         [SerializeField] private LayerMask occlusionLayers = Physics.DefaultRaycastLayers;
@@ -33,7 +34,7 @@ namespace HerFootsteps
         }
         protected override void OnStarted()
         {
-            reactionRemaining = reactionWindow; illuminated = 0; repath = 0; path = new NavMeshPath();
+            reactionRemaining = Mathf.Clamp(reactionWindow,1,3); illuminated = 0; repath = 0; path = new NavMeshPath();
         }
         protected override void OnActiveTick(float dt)
         {
@@ -61,10 +62,11 @@ namespace HerFootsteps
         }
         protected override void OnFinished(HallucinationEnd reason)
         {
-            if ((reason == HallucinationEnd.FailedReaction || reason == HallucinationEnd.Expired) && scream != null)
+            if (reason == HallucinationEnd.FailedReaction || reason == HallucinationEnd.Expired)
             {
-                scream.transform.position = Player.position + Vector3.up * 1.4f;
-                scream.Play();
+                composure?.Apply(-failureComposurePenalty,"Sanity beast reaction missed");
+                if (scream != null && Player != null)
+                { scream.transform.position = Player.position + Vector3.up * 1.4f; scream.Play(); }
             }
         }
     }

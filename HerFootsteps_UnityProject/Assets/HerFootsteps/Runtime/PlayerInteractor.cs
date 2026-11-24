@@ -42,8 +42,11 @@ namespace HerFootsteps
             else if (view != null && Physics.Raycast(view.transform.position, view.transform.forward,
                 out var hit, interactionRange, raycastLayers, QueryTriggerInteraction.Ignore))
             {
-                next = hit.collider.GetComponentInParent<Interactable>();
-                if (next != null && !next.CanInteract) next = null;
+                // A converted prop can retain a disabled legacy interaction component.
+                // Select the nearest eligible interaction instead of letting that component
+                // mask the active toolbox/search behavior on the same collider.
+                foreach (var candidate in hit.collider.GetComponentsInParent<Interactable>())
+                    if (candidate.CanInteract) { next = candidate; break; }
             }
             if (next != Target) CancelInteraction();
             Target = next;

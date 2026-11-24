@@ -72,14 +72,17 @@ namespace HerFootsteps
             point = default;
             if (!NavMesh.SamplePosition(composure.transform.position, out var player, 2, NavMesh.AllAreas)) return false;
             var forward = Vector3.ProjectOnPlane(view.transform.forward, Vector3.up).normalized;
+            if(forward.sqrMagnitude<.01f)forward=composure.transform.forward;
+            float horizontalHalfFov=Mathf.Atan(Mathf.Tan(view.fieldOfView*Mathf.Deg2Rad*.5f)*view.aspect)*Mathf.Rad2Deg;
             var path = new NavMeshPath();
             for (int i = 0; i < 16; i++)
             {
-                var direction = Quaternion.Euler(0, Random.Range(-32f,32f),0) * forward;
+                float side=Random.value<.5f?-1:1;
+                var direction = Quaternion.Euler(0, side*Random.Range(horizontalHalfFov*.65f,horizontalHalfFov*.95f),0) * forward;
                 var desired = player.position + direction * Random.Range(spawnDistance - 2, spawnDistance + 2);
                 if (!NavMesh.SamplePosition(desired, out var hit, 2, NavMesh.AllAreas) || Vector3.Distance(hit.position, player.position) < 6) continue;
                 var feet = hit.position + Vector3.up * .4f;
-                if (Physics.CheckCapsule(feet, hit.position + Vector3.up * 1.6f, .32f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) continue;
+                if (Physics.CheckCapsule(feet, hit.position + Vector3.up * 1.6f, .4f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) continue;
                 if (Physics.Linecast(view.transform.position, hit.position + Vector3.up * 1.1f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) continue;
                 if (!NavMesh.CalculatePath(hit.position, player.position, NavMesh.AllAreas, path) || path.status != NavMeshPathStatus.PathComplete) continue;
                 point = hit.position; return true;

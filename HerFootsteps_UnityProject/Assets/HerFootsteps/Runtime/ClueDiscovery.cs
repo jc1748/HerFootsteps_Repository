@@ -22,11 +22,17 @@ namespace HerFootsteps
         {
             if (!CanInteract || interactor == null) return;
             var player = interactor.GetComponent<PlayerComposure>();
-            if (player == null) return;
+            TryDiscover(player, interactor.GetComponent<PresentationHud>());
+        }
+        // Optional finds use the same one-time discovery events; no inventory or new progression state.
+        public bool TryDiscover(PlayerComposure player, PresentationHud hud = null)
+        {
+            if (IsDiscovered || player == null) return false;
             IsDiscovered = true;
             player.Apply(recovery, title);
-            interactor.GetComponent<PresentationHud>()?.Notify("Her scarf. She came this way.", 5);
+            hud?.Notify(title, 5);
             onDiscovered.Invoke(); Discovered?.Invoke(this, player);
+            return true;
         }
     }
 }

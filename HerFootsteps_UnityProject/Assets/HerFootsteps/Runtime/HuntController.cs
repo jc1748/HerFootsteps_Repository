@@ -43,7 +43,10 @@ namespace HerFootsteps
         private void OnEnable()
         {
             SafeRemaining = Mathf.Max(0, safePeriod); clockStarted = false;
-            State = HuntState.SafePeriod;
+            WarningRemaining = ActiveSeconds = CooldownRemaining = 0;
+            evidence = default; spatialEvidence = false;
+            TriggerSource = "None"; LastGateResult = "Waiting for player control";
+            Transition(HuntState.SafePeriod);
             if (cryptid != null) { senses = cryptid.GetComponent<CryptidSenses>(); cryptid.enabled = false; }
             if (noise != null) noise.Emitted += OnNoise;
             if (composure != null) composure.BrokenEntered += OnBroken;

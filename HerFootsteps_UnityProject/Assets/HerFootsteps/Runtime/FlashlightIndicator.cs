@@ -16,11 +16,17 @@ namespace HerFootsteps
             vh.Clear(); if (flashlight == null) return;
             float fraction = flashlight.Battery / flashlight.Capacity;
             var tint = BatteryColor(fraction * 100);
-            Quad(vh,.10f,.34f,.62f,.66f,new Color(.12f,.16f,.16f,.95f));
-            Quad(vh,.12f,.38f,.12f+.48f*fraction,.62f,tint);
-            Quad(vh,.62f,.24f,.77f,.76f,tint);
-            Quad(vh,.78f,.31f,.84f,.69f,tint);
-            Quad(vh,.27f,.68f,.41f,.75f,tint);
+            var outline=new Color(.65f,.72f,.69f,.95f);
+            Quad(vh,.08f,.22f,.88f,.28f,outline); Quad(vh,.08f,.72f,.88f,.78f,outline);
+            Quad(vh,.08f,.28f,.12f,.72f,outline); Quad(vh,.84f,.28f,.88f,.72f,outline);
+            Quad(vh,.88f,.39f,.94f,.61f,outline);
+            for(int i=0;i<4;i++)
+            {
+                float start=.16f+i*.16f;
+                Quad(vh,start,.34f,start+.12f,.66f,new Color(.1f,.13f,.12f,.95f));
+                float charge=Mathf.Clamp01(fraction*4-i);
+                if(charge>0)Quad(vh,start,.34f,start+.12f*charge,.66f,tint);
+            }
         }
         private void Quad(VertexHelper vh,float x0,float y0,float x1,float y1,Color tint)
         {

@@ -80,6 +80,7 @@ namespace HerFootsteps
             for (int i = 0; i < slots.Length; i++) { slots[i] = instance.FindAction("Player/Slot" + (i + 1), false); slots[i]?.Enable(); }
             foreach (var action in new[] { move, look, sprint, interact, cancel, click })
                 action.Enable();
+            InputSystem.onDeviceChange += OnDeviceChange;
             SetCapture(true);
         }
 
@@ -97,8 +98,27 @@ namespace HerFootsteps
             if (!focused) SetCapture(false);
         }
 
+        private void OnApplicationPause(bool paused) { if (paused) SetCapture(false); }
+        private void OnDeviceChange(InputDevice device, InputDeviceChange change)
+        {
+            if (!(device is Keyboard) && !(device is Mouse)) return;
+            if (change == InputDeviceChange.Disconnected || change == InputDeviceChange.Removed || change == InputDeviceChange.Disabled)
+                SetCapture(false);
+        }
+
         private void SetCapture(bool value)
         {
+            // Own action lifetime along with cursor lifetime. Merely masking ReadValue left
+            // performed actions live across editor focus/capture changes and missed releases.
+            var playerMap = instance != null ? instance.FindActionMap("Player", false) : null;
+            if (value) playerMap?.Enable();
+            else
+            {
+                playerMap?.Disable();
+                move?.Reset(); sprint?.Reset(); look?.Reset(); interact?.Reset(); holdBreath?.Reset();
+                // Historical modal-inventory scenes still use Tab to close their UI.
+                if (ModalOpen) inventory?.Enable();
+            }
             captured = value;
             capturedFrame = Time.frameCount;
             Cursor.lockState = value ? CursorLockMode.Locked : CursorLockMode.None;
@@ -107,6 +127,7 @@ namespace HerFootsteps
 
         private void OnDisable()
         {
+            InputSystem.onDeviceChange -= OnDeviceChange;
             ModalOpen = false;
             SetCapture(false);
             if (instance == null) return;

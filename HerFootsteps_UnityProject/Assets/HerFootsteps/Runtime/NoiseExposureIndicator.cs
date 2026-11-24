@@ -9,11 +9,12 @@ namespace HerFootsteps
         [SerializeField] private Color quiet = new Color(.38f,.52f,.49f,.85f);
         [SerializeField] private Color alert = new Color(.65f,.34f,.26f,.95f);
         private float shown, pulse, previous;
+        [SerializeField] private Text stateLabel;
         public void Bind(NoiseExposure value)=>exposure=value;
         protected override void OnEnable(){base.OnEnable();raycastTarget=false;if(exposure!=null)exposure.Changed+=Changed;}
         protected override void OnDisable(){if(exposure!=null)exposure.Changed-=Changed;base.OnDisable();}
         private void Changed(){if(exposure.Current>previous)pulse=.6f;previous=exposure.Current;}
-        private void Update(){if(exposure==null)return;shown=Mathf.MoveTowards(shown,exposure.Current/exposure.Threshold,Time.unscaledDeltaTime*2);pulse=Mathf.MoveTowards(pulse,0,Time.unscaledDeltaTime);SetVerticesDirty();}
+        private void Update(){if(exposure==null)return;if(stateLabel!=null)stateLabel.text=exposure.HudState;shown=Mathf.MoveTowards(shown,exposure.Current/exposure.Threshold,Time.unscaledDeltaTime*2);pulse=Mathf.MoveTowards(pulse,0,Time.unscaledDeltaTime);SetVerticesDirty();}
         protected override void OnPopulateMesh(VertexHelper vh)
         {
             vh.Clear();var r=GetPixelAdjustedRect();
