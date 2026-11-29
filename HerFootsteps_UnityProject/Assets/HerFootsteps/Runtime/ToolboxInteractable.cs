@@ -13,12 +13,12 @@ namespace HerFootsteps
         [Header("Relative weights, normalized at use")]
         [SerializeField, Min(0)] private float batteryWeight = 89, flareWeight = 8, clueWeight = 3;
         [Header("Tap E when the marker enters the highlighted window")]
-        [SerializeField, Min(.5f)] private float searchSeconds = 2.4f;
+        [SerializeField, Min(.5f)] private float searchSeconds = 1.8f;
         [SerializeField, Range(.1f,.5f)] private float successWindow = .25f;
         [SerializeField, Min(1)] private float cancelDistance = 3;
         [SerializeField, Min(0)] private float failureIntensity = 1, failureRange = 22;
         [SerializeField] private AudioSource feedback;
-        [SerializeField] private AudioClip failureClip, successClip;
+        [SerializeField] private AudioClip failureClip, successClip, searchClip;
         private PlayerInteractor actor;
         private PlayerInputReader input;
         private float elapsed, windowStart;
@@ -26,6 +26,7 @@ namespace HerFootsteps
         private bool spent;
         private ItemDefinition pending;
         public bool Searching { get; private set; }
+        public float SearchSeconds => searchSeconds;
         public float Progress => Mathf.Clamp01(elapsed / Mathf.Max(.5f, searchSeconds));
         public float WindowStart => windowStart;
         public float WindowWidth => successWindow;
@@ -42,6 +43,7 @@ namespace HerFootsteps
             if (!CanInteract || interactor == null) return;
             actor = interactor;
             if (pending != null) { Collect(); return; }
+            if (feedback != null && searchClip != null) { feedback.clip = searchClip; feedback.Play(); }
             spent = true; Searching = true; elapsed = 0; windowStart = Random.Range(.3f, .7f-successWindow*.5f);
             startedFrame = Time.frameCount; input = actor.GetComponent<PlayerInputReader>();
         }
@@ -62,6 +64,7 @@ namespace HerFootsteps
         private void Complete(bool success)
         {
             Searching = false;
+            if (feedback != null) feedback.Stop();
             if (actor == null) return;
             var hud = actor.GetComponent<PresentationHud>();
             if (!success)
@@ -70,7 +73,7 @@ namespace HerFootsteps
                 noise?.Emit(NoiseKind.Environment,transform.position,failureIntensity,failureRange,gameObject,actor.gameObject);
                 hud?.Notify("The lid slams. That was loud!",4); return;
             }
-            if (feedback != null && successClip != null) feedback.PlayOneShot(successClip);
+            if (feedback != null && successClip != null) feedback.PlayOneShot(successClip, .25f);
             var reward = RollReward(Random.value);
             if (reward == ToolboxReward.Clue && optionalClues != null)
                 foreach (var clue in optionalClues)

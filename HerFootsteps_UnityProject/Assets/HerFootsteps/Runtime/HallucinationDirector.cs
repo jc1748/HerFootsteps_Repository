@@ -16,6 +16,7 @@ namespace HerFootsteps
         [SerializeField] private HallucinationEvent[] events;
         [SerializeField, Min(0)] private float recoveryInterval = 18;
         [SerializeField, Min(1)] private float spawnDistance = 10;
+        [SerializeField, Range(0,1)] private float mediumChance = .18f, lowChance = .52f;
         private float nextAttempt = 8, rest;
         private int nextEvent;
         public string PlacementStatus { get; private set; } = "Waiting for first encounter";
@@ -45,6 +46,7 @@ namespace HerFootsteps
             }
             if (events == null || events.Length == 0 || nextAttempt > 0) return;
             nextAttempt = 3;
+            if (composure == null || Random.value > (composure.State >= ComposureState.Low ? lowChance : mediumChance)) return;
             for (int i = 0; i < events.Length; i++)
             {
                 int index = (nextEvent + i) % events.Length;

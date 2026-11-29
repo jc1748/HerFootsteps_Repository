@@ -25,6 +25,43 @@ namespace HerFootsteps.Tests
             var director=Object.FindAnyObjectByType<HallucinationDirector>();director.enabled=false;
             foreach(var rate in Object.FindObjectsByType<ComposureRateSource>(FindObjectsSortMode.None))rate.enabled=false;
         }
+        [UnityTest] public IEnumerator ReleasingSprintStopsPhysicalTravel()
+        {
+            yield return EditorSceneManager.LoadSceneAsyncInPlayMode("Assets/Scenes/Milestone7B_ForestRefinement.unity",new LoadSceneParameters(LoadSceneMode.Single));
+            var motor=Object.FindAnyObjectByType<FirstPersonMotor>();
+            motor.Configure(null,motor.GetComponentInChildren<Camera>().transform);
+            var floor=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            floor.transform.position=new Vector3(0,99.5f,0);
+            floor.transform.localScale=new Vector3(40,1,40);
+            motor.Teleport(new Vector3(0,100.2f,0));
+            Physics.SyncTransforms();
+            var tick=new WaitForFixedUpdate();
+            for(int i=0;i<20;i++){motor.Simulate(Vector2.zero,false,Time.fixedDeltaTime);yield return tick;}
+            Assert.IsTrue(motor.GetComponent<CharacterController>().isGrounded);
+            var beforeYaw=motor.transform.forward;
+            motor.ApplyLook(new Vector2(100,0));
+            Assert.Greater(Vector3.Angle(beforeYaw,motor.transform.forward),5);
+            motor.ApplyLook(new Vector2(-100,0));
+            Assert.Less(Vector3.Angle(beforeYaw,motor.transform.forward),.1f);
+            Vector3 start=motor.transform.position;
+            for(int i=0;i<12;i++){motor.Simulate(Vector2.up,true,Time.fixedDeltaTime);yield return tick;}
+            Assert.Greater(Vector3.Distance(start,motor.transform.position),.2f);
+            var loop=GameObject.Find("Player running").GetComponent<AudioSource>();
+            Assert.IsTrue(loop.isPlaying);
+            for(int i=0;i<3;i++){motor.Simulate(Vector2.zero,false,Time.fixedDeltaTime);yield return tick;}
+            Assert.IsFalse(loop.isPlaying);
+            Vector3 stop=motor.transform.position;
+            for(int i=0;i<15;i++){motor.Simulate(Vector2.zero,false,Time.fixedDeltaTime);yield return tick;}
+            Assert.Less(Vector3.ProjectOnPlane(motor.transform.position-stop,Vector3.up).magnitude,.04f);
+            var steps=GameObject.Find("Player steps").GetComponent<AudioSource>();
+            for(int i=0;i<70 && steps.clip==null;i++){motor.Simulate(Vector2.up,false,Time.fixedDeltaTime);yield return tick;}
+            Assert.IsNotNull(steps.clip, $"Walked {Vector3.Distance(stop,motor.transform.position):F2} metres");
+            Assert.IsTrue(steps.isPlaying);
+            var flash=motor.GetComponent<PlayerFlashlight>();
+            flash.RestoreBattery(100);flash.Toggle();
+            var click=GameObject.Find("Flashlight switch").GetComponent<AudioSource>();
+            Assert.IsTrue(click.isPlaying);Assert.GreaterOrEqual(click.volume,.7f);
+        }
         [UnityTest] public IEnumerator InputReleaseCaptureAndDeviceDisconnect()
         {
             yield return EditorSceneManager.LoadSceneAsyncInPlayMode(Scene,new LoadSceneParameters(LoadSceneMode.Single));yield return null;Stabilize();
@@ -82,7 +119,7 @@ namespace HerFootsteps.Tests
             for(int branch=0;branch<3;branch++)
             {
                 var box=boxes[branch+1];Set(box,"batteryWeight",branch==0?1:0);Set(box,"flareWeight",branch==1?1:0);Set(box,"clueWeight",branch==2?1:0);
-                int quantity=inventory.Slots.Sum(s=>s.Quantity);comp.Apply(50-comp.Current,"Clue test");box.Interact(actor);box.TickSearch(true,(box.WindowStart+box.WindowWidth*.5f)*2.4f);
+                int quantity=inventory.Slots.Sum(s=>s.Quantity);comp.Apply(50-comp.Current,"Clue test");box.Interact(actor);box.TickSearch(true,(box.WindowStart+box.WindowWidth*.5f)*box.SearchSeconds);
                 Assert.That(box.Searching,Is.False);
                 if(branch==2){Assert.That(inventory.Slots.Sum(s=>s.Quantity),Is.EqualTo(quantity));Assert.That(box.GetComponentInChildren<ClueDiscovery>().IsDiscovered,Is.True);Assert.That(comp.Current,Is.EqualTo(60).Within(.01));}
                 else Assert.That(inventory.Slots.Sum(s=>s.Quantity),Is.EqualTo(quantity+1));

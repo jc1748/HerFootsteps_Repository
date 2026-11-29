@@ -29,6 +29,7 @@ namespace HerFootsteps
         { on = false; if(lighter!=null)lighter.enabled=false;if(lantern!=null)lantern.enabled=false;if(flare!=null)flare.enabled=false; }
         public bool Use(HandheldLightKind kind)
         {
+            if (kind == HandheldLightKind.Lighter || kind == HandheldLightKind.Lantern) return false;
             if (kind == HandheldLightKind.Flare && Selected == kind && flareRemaining > 0) return false;
             if (kind != HandheldLightKind.Flashlight) flashlight?.SwitchOff();
             Selected = kind; on = true; noiseTime = 0;

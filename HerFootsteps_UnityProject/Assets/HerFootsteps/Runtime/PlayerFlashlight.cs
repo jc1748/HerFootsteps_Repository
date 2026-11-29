@@ -43,10 +43,13 @@ namespace HerFootsteps
             Tick(Time.deltaTime);
         }
 
+        public event System.Action Switched;
         public void Toggle()
         {
             Initialize();
+            bool wasOn = switchedOn;
             switchedOn = !switchedOn && battery > 0;
+            if (wasOn != switchedOn) Switched?.Invoke();
             SyncLight();
         }
 

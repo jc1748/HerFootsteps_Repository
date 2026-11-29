@@ -1918,7 +1918,7 @@ PrefabInstance:
     - target: {fileID: 7233817991407311340, guid: 880c237b5097756429c3091a9c528a2f, type: 3}
       propertyPath: activationClip
       value: 
-      objectReference: {fileID: 8300000, guid: a349de94498111f48ab73f79874a9025, type: 3}
+      objectReference: {fileID: 8300000, guid: 84fb779f067ba464eb29d9e12f49856a, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -43351,7 +43351,7 @@ MonoBehaviour:
   requiredIlluminationSeconds: 0.4
   screamIntensity: 1.2
   screamRange: 18
-  failureClip: {fileID: 8300000, guid: 7a121b3fa8e878c478c3ac1ec2ca0ac6, type: 3}
+  failureClip: {fileID: 8300000, guid: 26b4727c7bc847c42a052cd6bbee5341, type: 3}
   failureVolume: 0.35
   occlusionLayers:
     serializedVersion: 2
@@ -53372,7 +53372,7 @@ PrefabInstance:
     - target: {fileID: 7233817991407311340, guid: 880c237b5097756429c3091a9c528a2f, type: 3}
       propertyPath: activationClip
       value: 
-      objectReference: {fileID: 8300000, guid: a349de94498111f48ab73f79874a9025, type: 3}
+      objectReference: {fileID: 8300000, guid: 84fb779f067ba464eb29d9e12f49856a, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -71145,7 +71145,7 @@ PrefabInstance:
     - target: {fileID: 7233817991407311340, guid: 880c237b5097756429c3091a9c528a2f, type: 3}
       propertyPath: activationClip
       value: 
-      objectReference: {fileID: 8300000, guid: a349de94498111f48ab73f79874a9025, type: 3}
+      objectReference: {fileID: 8300000, guid: 84fb779f067ba464eb29d9e12f49856a, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -82225,14 +82225,15 @@ MonoBehaviour:
   batteryWeight: 89
   flareWeight: 8
   clueWeight: 3
-  searchSeconds: 2.4
+  searchSeconds: 1.8
   successWindow: 0.25
   cancelDistance: 3
   failureIntensity: 1
   failureRange: 22
   feedback: {fileID: 564967938}
   failureClip: {fileID: 8300000, guid: 9ef49a1f4efaf944ca4ebcb36eea8d11, type: 3}
-  successClip: {fileID: 0}
+  searchClip: {fileID: 8300000, guid: 7898352a64fd9454bb43d55af676fd98, type: 3}
+  successClip: {fileID: 8300000, guid: 9ef49a1f4efaf944ca4ebcb36eea8d11, type: 3}
 --- !u!1001 &565599669
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -104293,6 +104294,7 @@ GameObject:
   m_Component:
   - component: {fileID: 729161065}
   - component: {fileID: 729161064}
+  - component: {fileID: 9867301012345}
   m_Layer: 0
   m_Name: M7C hallucination encounters - editable
   m_TagString: Untagged
@@ -115799,7 +115801,7 @@ PrefabInstance:
     - target: {fileID: 7233817991407311340, guid: 880c237b5097756429c3091a9c528a2f, type: 3}
       propertyPath: activationClip
       value: 
-      objectReference: {fileID: 8300000, guid: a349de94498111f48ab73f79874a9025, type: 3}
+      objectReference: {fileID: 8300000, guid: 84fb779f067ba464eb29d9e12f49856a, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -124446,14 +124448,15 @@ MonoBehaviour:
   batteryWeight: 89
   flareWeight: 8
   clueWeight: 3
-  searchSeconds: 2.4
+  searchSeconds: 1.8
   successWindow: 0.25
   cancelDistance: 3
   failureIntensity: 1
   failureRange: 22
   feedback: {fileID: 869526333}
   failureClip: {fileID: 8300000, guid: 9ef49a1f4efaf944ca4ebcb36eea8d11, type: 3}
-  successClip: {fileID: 0}
+  searchClip: {fileID: 8300000, guid: 7898352a64fd9454bb43d55af676fd98, type: 3}
+  successClip: {fileID: 8300000, guid: 9ef49a1f4efaf944ca4ebcb36eea8d11, type: 3}
 --- !u!82 &869526333
 AudioSource:
   m_ObjectHideFlags: 0
@@ -135779,7 +135782,7 @@ PrefabInstance:
     - target: {fileID: 7233817991407311340, guid: 880c237b5097756429c3091a9c528a2f, type: 3}
       propertyPath: activationClip
       value: 
-      objectReference: {fileID: 8300000, guid: a349de94498111f48ab73f79874a9025, type: 3}
+      objectReference: {fileID: 8300000, guid: 84fb779f067ba464eb29d9e12f49856a, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -150184,7 +150187,7 @@ PrefabInstance:
     - target: {fileID: 7233817991407311340, guid: 880c237b5097756429c3091a9c528a2f, type: 3}
       propertyPath: activationClip
       value: 
-      objectReference: {fileID: 8300000, guid: a349de94498111f48ab73f79874a9025, type: 3}
+      objectReference: {fileID: 8300000, guid: 84fb779f067ba464eb29d9e12f49856a, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -154298,7 +154301,7 @@ PrefabInstance:
     - target: {fileID: 7233817991407311340, guid: 880c237b5097756429c3091a9c528a2f, type: 3}
       propertyPath: activationClip
       value: 
-      objectReference: {fileID: 8300000, guid: a349de94498111f48ab73f79874a9025, type: 3}
+      objectReference: {fileID: 8300000, guid: 84fb779f067ba464eb29d9e12f49856a, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -160298,7 +160301,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: d30bbbed0850fbd4887ad5ea8d01dfbf, type: 3}
+  m_Resource: {fileID: 8300000, guid: 26b4727c7bc847c42a052cd6bbee5341, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0.6
   m_Pitch: 1
@@ -188114,7 +188117,7 @@ PrefabInstance:
     - target: {fileID: 7233817991407311340, guid: 880c237b5097756429c3091a9c528a2f, type: 3}
       propertyPath: activationClip
       value: 
-      objectReference: {fileID: 8300000, guid: a349de94498111f48ab73f79874a9025, type: 3}
+      objectReference: {fileID: 8300000, guid: 84fb779f067ba464eb29d9e12f49856a, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -211631,7 +211634,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 3759959e0f352b4408794a16b058eaf6, type: 3}
+  m_Resource: {fileID: 8300000, guid: 27ccf55b8029a4544b731f5bb2e2469b, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0.25
   m_Pitch: 0.8
@@ -247982,7 +247985,7 @@ PrefabInstance:
     - target: {fileID: 7233817991407311340, guid: 880c237b5097756429c3091a9c528a2f, type: 3}
       propertyPath: activationClip
       value: 
-      objectReference: {fileID: 8300000, guid: a349de94498111f48ab73f79874a9025, type: 3}
+      objectReference: {fileID: 8300000, guid: 84fb779f067ba464eb29d9e12f49856a, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -252144,7 +252147,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1785181753
 RectTransform:
   m_ObjectHideFlags: 0
@@ -258951,7 +258954,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 5c7ba55e0cc24e04db542f840b00723a, type: 3}
+  m_Resource: {fileID: 8300000, guid: 0d3d361a63f32fa44b240b8fb23d98e6, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 0.12
   m_Pitch: 1
@@ -270079,14 +270082,15 @@ MonoBehaviour:
   batteryWeight: 89
   flareWeight: 8
   clueWeight: 3
-  searchSeconds: 2.4
+  searchSeconds: 1.8
   successWindow: 0.25
   cancelDistance: 3
   failureIntensity: 1
   failureRange: 22
   feedback: {fileID: 1911052517}
   failureClip: {fileID: 8300000, guid: 9ef49a1f4efaf944ca4ebcb36eea8d11, type: 3}
-  successClip: {fileID: 0}
+  searchClip: {fileID: 8300000, guid: 7898352a64fd9454bb43d55af676fd98, type: 3}
+  successClip: {fileID: 8300000, guid: 9ef49a1f4efaf944ca4ebcb36eea8d11, type: 3}
 --- !u!1 &1911271272
 GameObject:
   m_ObjectHideFlags: 0
@@ -284660,14 +284664,15 @@ MonoBehaviour:
   batteryWeight: 89
   flareWeight: 8
   clueWeight: 3
-  searchSeconds: 2.4
+  searchSeconds: 1.8
   successWindow: 0.25
   cancelDistance: 3
   failureIntensity: 1
   failureRange: 22
   feedback: {fileID: 2009236742}
   failureClip: {fileID: 8300000, guid: 9ef49a1f4efaf944ca4ebcb36eea8d11, type: 3}
-  successClip: {fileID: 0}
+  searchClip: {fileID: 8300000, guid: 7898352a64fd9454bb43d55af676fd98, type: 3}
+  successClip: {fileID: 8300000, guid: 9ef49a1f4efaf944ca4ebcb36eea8d11, type: 3}
 --- !u!1001 &2009734642
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -296339,7 +296344,7 @@ PrefabInstance:
     - target: {fileID: 7233817991407311340, guid: 880c237b5097756429c3091a9c528a2f, type: 3}
       propertyPath: activationClip
       value: 
-      objectReference: {fileID: 8300000, guid: a349de94498111f48ab73f79874a9025, type: 3}
+      objectReference: {fileID: 8300000, guid: 84fb779f067ba464eb29d9e12f49856a, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -298444,7 +298449,7 @@ PrefabInstance:
     - target: {fileID: 7233817991407311340, guid: 880c237b5097756429c3091a9c528a2f, type: 3}
       propertyPath: activationClip
       value: 
-      objectReference: {fileID: 8300000, guid: a349de94498111f48ab73f79874a9025, type: 3}
+      objectReference: {fileID: 8300000, guid: 84fb779f067ba464eb29d9e12f49856a, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -305929,22 +305934,22 @@ PrefabInstance:
     - target: {fileID: 802212067077863490, guid: 7fb7186535d798e41b03ef58f22e7b5e, type: 3}
       propertyPath: slots.Array.data[1].item
       value: 
-      objectReference: {fileID: 11400000, guid: a62683bf2468a3f40b40a3baaf1d5d8f, type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 802212067077863490, guid: 7fb7186535d798e41b03ef58f22e7b5e, type: 3}
       propertyPath: slots.Array.data[2].item
       value: 
-      objectReference: {fileID: 11400000, guid: b4e19a2f176ef534b9c0d91e9e72846a, type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 802212067077863490, guid: 7fb7186535d798e41b03ef58f22e7b5e, type: 3}
       propertyPath: slots.Array.data[0].quantity
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 802212067077863490, guid: 7fb7186535d798e41b03ef58f22e7b5e, type: 3}
       propertyPath: slots.Array.data[1].quantity
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 802212067077863490, guid: 7fb7186535d798e41b03ef58f22e7b5e, type: 3}
       propertyPath: slots.Array.data[2].quantity
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 919996579225465501, guid: 7fb7186535d798e41b03ef58f22e7b5e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -306428,7 +306433,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: d30bbbed0850fbd4887ad5ea8d01dfbf, type: 3}
+  m_Resource: {fileID: 8300000, guid: 26b4727c7bc847c42a052cd6bbee5341, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0.2
   m_Pitch: 1
@@ -306643,6 +306648,32 @@ MonoBehaviour:
   lanternNoiseIntensity: 0.45
   lanternNoiseRange: 15
   rattle: {fileID: 8740855023574785159}
+--- !u!114 &9867301012345
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 729161063}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 018bba2c3e16430e96c9996514b28287, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HerFootsteps.Runtime::HerFootsteps.ForestSoundscape
+  mixer: {fileID: 24100000, guid: 29abcf0000000000000000000000006f, type: 2}
+  forestA: {fileID: 8300000, guid: 7cf1a0995ad049a448812fbb9f9bbea0, type: 3}
+  forestB: {fileID: 8300000, guid: 0eda523b12564504997ffbe294eb4735, type: 3}
+  eerie: {fileID: 8300000, guid: a1f9781afb20ce04a8f57a51163ae691, type: 3}
+  insects: {fileID: 8300000, guid: 0d3d361a63f32fa44b240b8fb23d98e6, type: 3}
+  beastCall: {fileID: 8300000, guid: 27ccf55b8029a4544b731f5bb2e2469b, type: 3}
+  click: {fileID: 8300000, guid: e7f508bcc35a48f297bd5c2d0dbfd3d2, type: 3}
+  runClip: {fileID: 8300000, guid: 156493b6a23542a889f5e63ebe3057e7, type: 3}
+  walkClips:
+  - {fileID: 8300000, guid: 0973ee787c844d8db7a3eeb3d3a1552d, type: 3}
+  - {fileID: 8300000, guid: 37ebaa1802814cf9b911ecc9afc69759, type: 3}
+  - {fileID: 8300000, guid: 00e88af4f9c74dc6b3730790dff50063, type: 3}
+  - {fileID: 8300000, guid: 69eae7defad4486aa1d42c72c20ac999, type: 3}
+  - {fileID: 8300000, guid: 6bcee06a2edf452b8921fdb8d511ba7b, type: 3}
+  owls:
+  - {fileID: 8300000, guid: d733ad134741dcc4d8798813322c46bf, type: 3}
+  - {fileID: 8300000, guid: dc44ae884a0b9c746ac6f5854297c9e6, type: 3}
+  - {fileID: 8300000, guid: a627be96d13b91047a7db87d7d9c85a6, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

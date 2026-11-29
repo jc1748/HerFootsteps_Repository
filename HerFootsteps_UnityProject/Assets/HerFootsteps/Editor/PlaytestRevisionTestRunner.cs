@@ -14,6 +14,8 @@ namespace HerFootsteps.Editor
         public static void Run(){SessionState.SetBool("HF.Revision.Tests",true);Register();runner.Execute(new ExecutionSettings(new Filter{testMode=TestMode.PlayMode,testNames=new[]{"HerFootsteps.Tests.PlaytestRevisionTests"}}));}
         [MenuItem("Her Footsteps/Presentation/Test Survival Features")]
         public static void RunFeatures(){SessionState.SetBool("HF.Revision.Tests",true);Register();runner.Execute(new ExecutionSettings(new Filter{testMode=TestMode.PlayMode,testNames=new[]{"HerFootsteps.Tests.SurvivalFeatureTests","HerFootsteps.Tests.PlaytestRevisionTests","HerFootsteps.Tests.Milestone7CPlayTests","HerFootsteps.Tests.Milestone7BPlayTests","HerFootsteps.Tests.Milestone6PlayTests"}}));}
+        [MenuItem("Her Footsteps/Presentation/Test Recorded Movement")]
+        public static void RunMovement(){SessionState.SetBool("HF.Revision.Tests",true);Register();runner.Execute(new ExecutionSettings(new Filter{testMode=TestMode.PlayMode,testNames=new[]{"HerFootsteps.Tests.SurvivalFeatureTests.ReleasingSprintStopsPhysicalTravel","HerFootsteps.Tests.SurvivalFeatureTests.InputReleaseCaptureAndDeviceDisconnect"}}));}
         public static void RunLightCheck(){SessionState.SetBool("HF.Revision.Tests",true);Register();runner.Execute(new ExecutionSettings(new Filter{testMode=TestMode.PlayMode,testNames=new[]{"HerFootsteps.Tests.SurvivalFeatureTests.LightTradeoffsBreathAndHud"}}));}
         sealed class Results:ICallbacks
         {

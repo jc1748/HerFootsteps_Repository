@@ -287,3 +287,47 @@ successful flashlight dismissal at 25 composure with zero exposure, following
 the earlier failed reaction at 25→13 composure. Logic tests separately
 verify successful flashlight dismissal, reward branches, and failed breath noise.
 
+
+## Recorded forest audio and movement rollback
+
+The active forest scene uses the previous CharacterController-based FirstPersonMotor,
+PlayerInputReader, PlayerHiding and NoiseObstacle from the pre-revision backup.
+Mouse X turns the player root and mouse Y pitches the camera. Each movement
+update reports the grounded distance actually traveled. ForestSoundscape listens
+to that event for playback. The existing noise system continues to handle AI alerts.
+
+| Event | Recording and playback |
+| --- | --- |
+| Walk | FootstepSFX_01.wav through FootstepSFX_05.wav, one per 1.5 m of grounded travel, avoiding immediate repeats. Pitch 0.96–1.04 and source gain 0.70–0.78. |
+| Sprint | RunningSFX.wav loops at 0.82 while sprinting and moving. Starting a sprint cuts the walking tail. |
+| Flashlight | Flashlight_SFX_01.wav, trimmed switch transient at 0.80. |
+| Forest | BackgroundAmbienceSFX_01.wav and BackgroundAmbienceSFX_02.wav at 0.12 each, DarkForestAmbienceSFX.wav at 0.08, CricketAmbienceSFX.wav at 0.16. Each bed loops independently. |
+| Wildlife | OwlAmbienceSFX_01.wav through OwlAmbienceSFX_03.wav, 45–120 seconds between calls, 12–29 m away. Calls are suppressed during hunts. |
+| Cryptid | BeastNoiseSFX_01.wav on the creature, with chase-entry playback and 70–140 seconds between ordinary distant calls. |
+| Leaf trap, toolbox, scream | RustlingLeavesSFX.wav, ToolboxSearchSFX.wav and BrotherScream.wav. |
+
+The original recordings are in Assets/Audio/RecordedSFX. Seven playback copies
+under Assets/HerFootsteps/RecordedAudio boost quiet movement and switch sounds.
+The same directory holds the Forest Audio mixer. F2 opens Master, Ambience,
+Sound Effects and Music controls. Master defaults to 80% and category controls
+to 100%. Hunt fades operate on the sources so the saved gains survive a hunt.
+
+The active scene is Assets/Scenes/Milestone7B_ForestRefinement.unity. Toolbox
+timing is 1.8 seconds per sweep with a 0.45-second success window.
+
+### Manual acceptance pass
+
+1. Enter the forest, capture the cursor and turn left and right while standing and walking.
+2. Walk, stop, then push into a wall. Listen for individual steps during travel and silence once stationary.
+3. Sprint, release Shift, then sprint to exhaustion. Listen for a clean handoff from the running loop to steps.
+4. Toggle the flashlight twice while the forest beds are playing. Judge click loudness at normal listening volume.
+5. Search a toolbox and try both an early press and a press inside the highlighted window.
+6. Use F2 to mute Sound Effects, restore it, and restart to check persistence. Listen through a hunt and recovery.
+
+Two focused Unity Play Mode tests passed after the rollback. The input test
+covers release, capture and device disconnect. The movement test loads the forest
+scene and uses a level test surface to check opposite yaw inputs, sprint travel,
+stopping, and the walking, running and flashlight AudioSources. An initial run
+from the normal spawn did not reach the walking-clip assertion successfully.
+The level-surface test isolates controller and playback behavior. Listening
+balance and uninterrupted travel on the actual forest route still need a player pass.
