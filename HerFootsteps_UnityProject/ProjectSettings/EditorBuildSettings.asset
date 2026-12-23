@@ -5,13 +5,13 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Milestone6_Gameplay.unity
     guid: 1ddad202a1e54ba4fa3493598ef5670d
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Milestone7_ForestBlockout.unity
     guid: d74d63a27589bed4f99224761c33e6a9
   - enabled: 1
