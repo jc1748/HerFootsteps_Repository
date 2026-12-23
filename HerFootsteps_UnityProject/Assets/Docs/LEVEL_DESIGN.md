@@ -1,5 +1,10 @@
 # Her Footsteps - Level and Environment Design
 
+The current playable scene is `Assets/Scenes/Milestone7B_ForestRefinement.unity`.
+[Milestone 9](MILESTONE_9.md) describes the lookout, authored sighting locations,
+trail treatment, encounter pacing and route checks. Keep the hand-edited scene
+and terrain when iterating. Historical construction commands rebuild older layouts.
+
 Milestone6_Gameplay derives from the existing presentation forest without a layout
 rebuild. It reuses its saved ground, trees, NavMesh, fog and hiding geometry.
 False-trail markers are inactive; directional phantom footsteps have no visible

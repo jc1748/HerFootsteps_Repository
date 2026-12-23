@@ -14,6 +14,8 @@ namespace HerFootsteps
         [SerializeField] private UnityEvent onDiscovered = new UnityEvent();
         public event Action<ClueDiscovery, PlayerComposure> Discovered;
         public string ClueId => clueId;
+        [SerializeField] private bool requiredEvidence = true;
+        public bool Required => requiredEvidence;
         public bool IsDiscovered { get; private set; }
         public override bool CanInteract => base.CanInteract && !IsDiscovered;
         public override string Prompt => "Discover " + title;

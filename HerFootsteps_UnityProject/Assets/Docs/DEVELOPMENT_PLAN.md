@@ -1,5 +1,9 @@
 # Her Footsteps - Development Plan
 
+The current authorized iteration is [Milestone 9](MILESTONE_9.md).
+The compact forest remains a playtest space. A flare gun, final art,
+story resolution and expansion have no implementation approval here.
+
 ## Current Production Intent
 
 The designer separately authorized Milestone 6 after testing the M5.1 forest:

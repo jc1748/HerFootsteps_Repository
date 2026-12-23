@@ -48,6 +48,7 @@ namespace HerFootsteps.Tests
             Assert.Greater(Vector3.Distance(start,motor.transform.position),.2f);
             var loop=GameObject.Find("Player running").GetComponent<AudioSource>();
             Assert.IsTrue(loop.isPlaying);
+            Assert.AreEqual(.95f, loop.volume, .001f);
             for(int i=0;i<3;i++){motor.Simulate(Vector2.zero,false,Time.fixedDeltaTime);yield return tick;}
             Assert.IsFalse(loop.isPlaying);
             Vector3 stop=motor.transform.position;
@@ -57,6 +58,7 @@ namespace HerFootsteps.Tests
             for(int i=0;i<70 && steps.clip==null;i++){motor.Simulate(Vector2.up,false,Time.fixedDeltaTime);yield return tick;}
             Assert.IsNotNull(steps.clip, $"Walked {Vector3.Distance(stop,motor.transform.position):F2} metres");
             Assert.IsTrue(steps.isPlaying);
+            Assert.That(steps.volume, Is.InRange(.44f, .491f));
             var flash=motor.GetComponent<PlayerFlashlight>();
             flash.RestoreBattery(100);flash.Toggle();
             var click=GameObject.Find("Flashlight switch").GetComponent<AudioSource>();
@@ -131,8 +133,15 @@ namespace HerFootsteps.Tests
             yield return EditorSceneManager.LoadSceneAsyncInPlayMode(Scene,new LoadSceneParameters(LoadSceneMode.Single));yield return null;Stabilize();
             var player=Object.FindAnyObjectByType<FirstPersonMotor>();var lights=player.GetComponent<HandheldLights>();Assert.That(lights,Is.Not.Null);
             var flash=player.GetComponent<PlayerFlashlight>();var exposure=player.GetComponent<NoiseExposure>();var hunt=Object.FindAnyObjectByType<HuntController>();hunt.Tick(61,true);
-            float charge=flash.Battery;lights.Use(HandheldLightKind.Lighter);lights.Tick(3,true);flash.Tick(3);Assert.That(flash.IsActive,Is.False);Assert.That(flash.Battery,Is.EqualTo(charge));Assert.That(exposure.Current,Is.Zero);Assert.That(Ref<Light>(lights,"lighter").enabled,Is.True);
-            lights.Use(HandheldLightKind.Lantern);lights.Tick(.1f,false);Assert.That(exposure.Current,Is.EqualTo(3));Assert.That(Ref<Light>(lights,"lighter").enabled,Is.False);Assert.That(Ref<Light>(lights,"lantern").enabled,Is.True);
+            // The current recorded-audio build explicitly excludes both prototype lights.
+            bool wasLit = flash.IsActive;
+            Assert.False(lights.Use(HandheldLightKind.Lighter));
+            Assert.False(lights.Use(HandheldLightKind.Lantern));
+            lights.Tick(3,true);
+            Assert.AreEqual(wasLit,flash.IsActive);
+            Assert.False(Ref<Light>(lights,"lighter").enabled);
+            Assert.False(Ref<Light>(lights,"lantern").enabled);
+            Assert.Zero(exposure.Current);
             lights.Use(HandheldLightKind.Flashlight);Assert.That(Ref<Light>(lights,"lantern").enabled,Is.False);Assert.That(flash.IsActive,Is.True);
             var inventory=player.GetComponent<PlayerInventory>();var flare=AssetDatabase.LoadAssetAtPath<ItemDefinition>("Assets/HerFootsteps/PlaytestRevision/Flare.asset");Assert.That(inventory.TryAdd(flare),Is.True);
             int flareSlot=inventory.Slots.ToList().FindIndex(s=>s.Item==flare);Assert.That(inventory.TryUse(flareSlot),Is.True);Assert.That(flash.IsActive,Is.False);Assert.That(Ref<Light>(lights,"flare").enabled,Is.True);lights.Tick(26,false);Assert.That(Ref<Light>(lights,"flare").enabled,Is.False);

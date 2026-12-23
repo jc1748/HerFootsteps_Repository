@@ -48,6 +48,15 @@ namespace HerFootsteps
             if (hunt.State != HuntState.Failed || restarting) return;
             restarting = true;
             if (frozen) { Time.timeScale = previousTimeScale; AudioListener.pause = previousAudioPause; frozen = false; }
+#if UNITY_EDITOR
+            // Historical playtest scenes can run directly in the Editor outside the build list.
+            if (gameObject.scene.buildIndex < 0)
+            {
+                UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(
+                    gameObject.scene.path, new LoadSceneParameters(LoadSceneMode.Single));
+                return;
+            }
+#endif
             SceneManager.LoadSceneAsync(gameObject.scene.path, LoadSceneMode.Single);
         }
         private void OnGUI()

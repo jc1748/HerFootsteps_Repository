@@ -1,5 +1,11 @@
 # Her Footsteps - Gameplay Systems
 
+## Current forest
+
+See [Milestone 9](MILESTONE_9.md) for the playable M7B scene's evidence,
+composure, wildlife, sighting, tower, playback and hunt settings. Sections
+below describe earlier builds and design history.
+
 ## Current Milestone 6 integration
 
 See `MILESTONE_6_PLAYTEST.md` for confirmed architecture, all provisional values,

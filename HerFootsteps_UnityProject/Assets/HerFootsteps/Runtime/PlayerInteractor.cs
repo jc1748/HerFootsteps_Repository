@@ -11,6 +11,7 @@ namespace HerFootsteps
         [Tooltip("Include blockers as well as interactables to prevent interaction through walls.")]
         [SerializeField] private LayerMask raycastLayers = Physics.DefaultRaycastLayers;
         private Interactable pending;
+        public WatchtowerAccess watchtower;
         private float holdTime;
         public Interactable Target { get; private set; }
         public float HoldProgress => pending != null && pending.HoldDuration > 0
@@ -39,6 +40,7 @@ namespace HerFootsteps
             if (input != null && input.ModalOpen) { CancelInteraction(); Target = null; return; }
             Interactable next = null;
             if (hiding != null && hiding.IsHidden) next = hiding.ActiveSpot;
+            else if (watchtower && watchtower.InReach(transform)) next = watchtower;
             else if (view != null && Physics.Raycast(view.transform.position, view.transform.forward,
                 out var hit, interactionRange, raycastLayers, QueryTriggerInteraction.Ignore))
             {

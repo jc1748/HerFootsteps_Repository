@@ -17,12 +17,19 @@ namespace HerFootsteps
         [SerializeField, Min(0)] private float recoveryInterval = 18;
         [SerializeField, Min(1)] private float spawnDistance = 10;
         [SerializeField, Range(0,1)] private float mediumChance = .18f, lowChance = .52f;
+        [SerializeField, Range(0,1)] private float highChance = .045f;
+        public BoxCollider[] calmAreas = new BoxCollider[0];
+        public bool EncounterActive => events != null && events.Any(e => e && e.IsActive);
         private float nextAttempt = 8, rest;
         private int nextEvent;
         public string PlacementStatus { get; private set; } = "Waiting for first encounter";
         public float RestRemaining => rest;
         public string BlockReason(HallucinationEvent candidate)
         {
+            foreach (var area in calmAreas)
+                if (area && area.enabled && area.gameObject.activeInHierarchy && composure &&
+                    new Bounds(area.center, area.size).Contains(area.transform.InverseTransformPoint(composure.transform.position + Vector3.up * .9f)))
+                    return "Calm area";
             if (events != null && events.Any(e => e != null && e != candidate && e.IsActive)) return "Another hallucination active";
             if (rest > 0) return $"Recovery interval {rest:F1}s";
             if (hunt != null && (hunt.State == HuntState.Warning || hunt.State == HuntState.Active || hunt.State == HuntState.Failed)) return "Real hunt / failure takes priority";
@@ -46,7 +53,10 @@ namespace HerFootsteps
             }
             if (events == null || events.Length == 0 || nextAttempt > 0) return;
             nextAttempt = 3;
-            if (composure == null || Random.value > (composure.State >= ComposureState.Low ? lowChance : mediumChance)) return;
+            if (composure == null || BlockReason(null) != null) return;
+            float chance = composure.State == ComposureState.High ? highChance :
+                composure.State == ComposureState.Medium ? mediumChance : lowChance;
+            if (Random.value >= chance) return;
             for (int i = 0; i < events.Length; i++)
             {
                 int index = (nextEvent + i) % events.Length;

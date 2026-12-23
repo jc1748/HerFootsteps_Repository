@@ -57,6 +57,13 @@ namespace HerFootsteps
             verticalSpeed = 0;
         }
 
+        public void Face(float yaw, float down)
+        {
+            transform.rotation = Quaternion.Euler(0, yaw, 0);
+            pitch = Mathf.Clamp(down, -pitchLimit, pitchLimit);
+            view.localRotation = Quaternion.Euler(pitch, 0, 0);
+        }
+
         public void Configure(PlayerInputReader source, Transform cameraTransform)
         {
             input = source;

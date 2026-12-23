@@ -20,10 +20,15 @@ namespace HerFootsteps
         [SerializeField] AudioClip runClip;
         [SerializeField, Min(.1f)] float stepDistance=1.5f;
         [SerializeField, Range(0,1)] float walkVolume=.78f, runVolume=.82f, switchVolume=.8f;
+        [Tooltip("Movement playback multiplier during owl calls, cryptid calls and hunt warnings.")]
+        [SerializeField, Range(0,1)] float movementUnderCues = .6f;
+        float strideGain = 1, movementGain = 1;
         FirstPersonMotor motor;
         float distance;
         int lastStep=-1;
         HuntController hunt;
+        public WatchtowerAccess tower;
+        [Range(0,1)] public float lookoutAmbience = .45f;
         PlayerComposure composure;
         PlayerFlashlight flash;
         PlayerInputReader input;
@@ -92,7 +97,8 @@ namespace HerFootsteps
             distance%=stepDistance;
             lastStep=lastStep<0 || walkClips.Length==1 ? Random.Range(0,walkClips.Length) : (lastStep+Random.Range(1,walkClips.Length))%walkClips.Length;
             walkSound.pitch=Random.Range(.96f,1.04f);
-            walkSound.volume=walkVolume*Random.Range(.9f,1f);
+            strideGain = Random.Range(.9f,1f);
+            walkSound.volume = walkVolume * strideGain * movementGain;
             walkSound.clip=walkClips[lastStep];
             walkSound.Play();
         }
@@ -132,14 +138,19 @@ namespace HerFootsteps
         void Update()
         {
             if(beds==null)return;
+            bool cue = owl.isPlaying || cryptid.isPlaying || hunt.State == HuntState.Warning;
+            movementGain = Mathf.MoveTowards(movementGain, cue ? movementUnderCues : 1, Time.deltaTime * (cue ? 6 : 1));
+            runSound.volume = runVolume * movementGain;
+            walkSound.volume = walkVolume * strideGain * movementGain;
             if(runSound.isPlaying && (motor.MovementLocked || input.ModalOpen || !motor.isActiveAndEnabled))runSound.Stop();
             float tension=1-composure.Current/composure.Capacity;
             float nature=Hunting?0:1-.65f*tension;
+            float calm = tower && tower.Aloft && !Hunting ? lookoutAmbience : 1;
             for(int i=0;i<beds.Length;i++){
                 float target=i==3?insectVolume*nature:i==2?eerieVolume*(1+tension):bedVolume*(Hunting?.35f:1);
-                beds[i].volume=Mathf.MoveTowards(beds[i].volume,target,Time.deltaTime/Mathf.Max(.1f,fadeSeconds)*.2f);
+                beds[i].volume=Mathf.MoveTowards(beds[i].volume,target*calm,Time.deltaTime/Mathf.Max(.1f,fadeSeconds)*.2f);
             }
-            owl.volume=Mathf.MoveTowards(owl.volume,wildlifeVolume*nature,Time.deltaTime/Mathf.Max(.1f,fadeSeconds));
+            owl.volume=Mathf.MoveTowards(owl.volume,wildlifeVolume*nature*calm,Time.deltaTime/Mathf.Max(.1f,fadeSeconds));
             if(Keyboard.current!=null && Keyboard.current.f2Key.wasPressedThisFrame){
                 settingsOpen=!settingsOpen;input.SetModalOpen(settingsOpen);if(!settingsOpen)PlayerPrefs.Save();
             }

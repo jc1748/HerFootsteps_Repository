@@ -30,6 +30,8 @@ namespace HerFootsteps.Tests
                 int initial=emissions;obstacle.Interact(player.GetComponent<PlayerInteractor>());obstacle.Interact(player.GetComponent<PlayerInteractor>());
                 Assert.That(emissions,Is.EqualTo(initial+1));Assert.That(obstacle.GetComponent<AudioSource>().isPlaying,Is.True);Assert.That(obstacle.GetComponent<AudioSource>().spatialBlend,Is.EqualTo(1));
                 comp.Apply(60-comp.Current,"7C test medium");
+                Assert.That(director.Request(1), Is.False, "Starting camp is calm");
+                player.Teleport(new Vector3(-22, 3, 20));
                 Assert.That(director.Request(0),Is.False,"Whisper slot disabled until a suitable recording is supplied");
                 var whisper=Object.FindAnyObjectByType<WhisperHallucination>();Assert.That(whisper.enabled,Is.False);
                 Assert.That(director.Request(1),Is.True,director.PlacementStatus);var phantom=Object.FindAnyObjectByType<PhantomFootstepsHallucination>();Assert.That(phantom.IsActive,Is.True);phantom.Tick(9);

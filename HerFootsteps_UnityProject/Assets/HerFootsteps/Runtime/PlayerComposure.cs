@@ -21,7 +21,7 @@ namespace HerFootsteps
     {
         [SerializeField, Min(1)] private float capacity = 100;
         [SerializeField, Min(0)] private float startingValue = 100;
-        [Header("Provisional lower bounds: High >= 70, Medium >= 35, Low > 0")]
+        [Header("Provisional lower bounds for High and Medium, upper bound for Broken")]
         [SerializeField, Min(0)] private float highThreshold = 70;
         [SerializeField, Min(0)] private float mediumThreshold = 35;
         [SerializeField, Min(0)] private float brokenThreshold = 0;
